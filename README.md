@@ -30,6 +30,7 @@ npm run dev
 ```
 
 Set `VITE_API_URL` in `frontend/.env` if the backend is not using `http://localhost:5000/api/v1`.
+Open the HTTP URL printed by Vite (normally `http://localhost:5173`); opening `frontend/index.html` directly with `file://` cannot run the React app. If port 5000 is occupied, set backend `PORT=5001` and frontend `VITE_API_URL=http://localhost:5001/api/v1`.
 
 ## API design
 
