@@ -1,0 +1,130 @@
+newman
+
+MediSlot - Set B Evidence
+
+→ 01 Patient login
+  POST http://127.0.0.1:5001/api/v1/auth/login [200 OK, 718B, 118ms]
+  ✓  Login 200
+
+→ 02 Book video appointment - 201
+  POST http://127.0.0.1:5001/api/v1/appointments [201 Created, 633B, 20ms]
+
+→ 03 Double booking - 409
+  POST http://127.0.0.1:5001/api/v1/appointments [409 Conflict, 330B, 5ms]
+
+→ 04 Doctors - MISS or HIT
+  GET http://127.0.0.1:5001/api/v1/doctors [200 OK, 969B, 3ms]
+
+→ 05 Doctor login
+  POST http://127.0.0.1:5001/api/v1/auth/login [200 OK, 714B, 83ms]
+
+→ 06 Toggle availability - invalidate cache
+  PATCH http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db [200 OK, 517B, 8ms]
+
+→ 07 Invalid appointment id - 400
+  POST http://127.0.0.1:5001/api/v1/appointments [400 Bad Request, 339B, 2ms]
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 7 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 2 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                 1 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 322ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 2.31kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 34ms [min: 2ms, max: 118ms, s.d.: 43ms] │
+└────────────────────────────────────────────────────────────────┘
+newman
+
+MediSlot paired cache timing
+
+→ Invalidate 1.1
+  PATCH http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db [200 OK, 517B, 4ms]
+
+→ Invalidate 1.2
+  PATCH http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db [200 OK, 516B, 4ms]
+
+→ MISS 1
+  GET http://127.0.0.1:5001/api/v1/doctors [200 OK, 969B, 3ms]
+  ✓  X-Cache MISS
+
+→ HIT 1
+  GET http://127.0.0.1:5001/api/v1/doctors [200 OK, 968B, 1ms]
+  ✓  X-Cache HIT
+
+→ Invalidate 2.1
+  PATCH http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db [200 OK, 517B, 3ms]
+
+→ Invalidate 2.2
+  PATCH http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db [200 OK, 516B, 3ms]
+
+→ MISS 2
+  GET http://127.0.0.1:5001/api/v1/doctors [200 OK, 969B, 3ms]
+  ✓  X-Cache MISS
+
+→ HIT 2
+  GET http://127.0.0.1:5001/api/v1/doctors [200 OK, 968B, 1ms]
+  ✓  X-Cache HIT
+
+→ Invalidate 3.1
+  PATCH http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db [200 OK, 517B, 3ms]
+
+→ Invalidate 3.2
+  PATCH http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db [200 OK, 516B, 3ms]
+
+→ MISS 3
+  GET http://127.0.0.1:5001/api/v1/doctors [200 OK, 969B, 2ms]
+  ✓  X-Cache MISS
+
+→ HIT 3
+  GET http://127.0.0.1:5001/api/v1/doctors [200 OK, 968B, 1ms]
+  ✓  X-Cache HIT
+
+┌─────────────────────────┬─────────────────┬────────────────┐
+│                         │        executed │         failed │
+├─────────────────────────┼─────────────────┼────────────────┤
+│              iterations │               1 │              0 │
+├─────────────────────────┼─────────────────┼────────────────┤
+│                requests │              12 │              0 │
+├─────────────────────────┼─────────────────┼────────────────┤
+│            test-scripts │               6 │              0 │
+├─────────────────────────┼─────────────────┼────────────────┤
+│      prerequest-scripts │               0 │              0 │
+├─────────────────────────┼─────────────────┼────────────────┤
+│              assertions │               6 │              0 │
+├─────────────────────────┴─────────────────┴────────────────┤
+│ total run duration: 147ms                                  │
+├────────────────────────────────────────────────────────────┤
+│ total data received: 5.6kB (approx)                        │
+├────────────────────────────────────────────────────────────┤
+│ average response time: 2ms [min: 1ms, max: 4ms, s.d.: 1ms] │
+└────────────────────────────────────────────────────────────┘
+
+CACHE SUMMARY {
+  "MISS": {
+    "samplesMs": [
+      3,
+      3,
+      2
+    ],
+    "averageMs": 2.6666666666666665
+  },
+  "HIT": {
+    "samplesMs": [
+      1,
+      1,
+      1
+    ],
+    "averageMs": 1
+  }
+}
+Booking stored for Compass: MS1796719725966426

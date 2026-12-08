@@ -1,0 +1,740 @@
+{
+  "capturedAt": "2026-12-08T08:48:45.685Z",
+  "tool": "Newman 6.2.3 (Postman collection runner)",
+  "executions": [
+    {
+      "name": "01 Patient login",
+      "method": "POST",
+      "url": "http://127.0.0.1:5001/api/v1/auth/login",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 118,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "449",
+        "etag": "W/\"1c1-ToHJekCrY0EwEiiWSFHENTcNxeg\"",
+        "date": "Tue, 08 Dec 2026 08:48:45 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "message": "Login successful; token omitted from evidence"
+      }
+    },
+    {
+      "name": "02 Book video appointment - 201",
+      "method": "POST",
+      "url": "http://127.0.0.1:5001/api/v1/appointments",
+      "status": 201,
+      "statusText": "Created",
+      "timeMs": 20,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "359",
+        "etag": "W/\"167-qWVtZERzdm2zFinuQA7CP76RVls\"",
+        "date": "Tue, 08 Dec 2026 08:48:45 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": {
+          "appointmentNo": "MS1796719725966426",
+          "patientId": "6b17bf44dfcfbd7fb221d130",
+          "doctorId": "6b17bd31f32123ef47da68db",
+          "date": "2026-12-15T00:00:00.000Z",
+          "timeSlot": "12:30",
+          "visitType": "video",
+          "fee": 400,
+          "status": "booked",
+          "_id": "6b17c46d31e30065f5beb2e7",
+          "createdAt": "2026-12-08T08:48:45.970Z",
+          "updatedAt": "2026-12-08T08:48:45.970Z",
+          "__v": 0
+        }
+      }
+    },
+    {
+      "name": "03 Double booking - 409",
+      "method": "POST",
+      "url": "http://127.0.0.1:5001/api/v1/appointments",
+      "status": 409,
+      "statusText": "Conflict",
+      "timeMs": 5,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "57",
+        "etag": "W/\"39-BwolToiw1/zUeEuetJ/rlzzZ+6M\"",
+        "date": "Tue, 08 Dec 2026 08:48:45 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": false,
+        "message": "This slot is already booked"
+      }
+    },
+    {
+      "name": "04 Doctors - MISS or HIT",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/api/v1/doctors",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 3,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "x-cache": "MISS",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "685",
+        "etag": "W/\"2ad-F2zXlR0Xl+NYeI03Cj+J5i1aMvc\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "_id": "6b17bd31f32123ef47da68db",
+            "name": "Dr. Ananya Sharma",
+            "specialization": "General Medicine",
+            "consultationFee": 500,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.439Z",
+            "updatedAt": "2026-12-08T08:17:53.439Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dd",
+            "name": "Dr. Meera Nair",
+            "specialization": "Dermatology",
+            "consultationFee": 600,
+            "isAvailable": false,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dc",
+            "name": "Dr. Rohan Patel",
+            "specialization": "Cardiology",
+            "consultationFee": 800,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "05 Doctor login",
+      "method": "POST",
+      "url": "http://127.0.0.1:5001/api/v1/auth/login",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 83,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "445",
+        "etag": "W/\"1bd-UAzVBSgrAaskZQoBQAHWjv6Iezg\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "message": "Login successful; token omitted from evidence"
+      }
+    },
+    {
+      "name": "06 Toggle availability - invalidate cache",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 8,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "249",
+        "etag": "W/\"f9-6XBY4aTrZdFakno9LizT9Dlk2CU\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": {
+          "_id": "6b17bd31f32123ef47da68db",
+          "name": "Dr. Ananya Sharma",
+          "specialization": "General Medicine",
+          "consultationFee": 500,
+          "isAvailable": false,
+          "__v": 0,
+          "createdAt": "2026-12-08T08:17:53.439Z",
+          "updatedAt": "2026-12-08T08:48:46.112Z"
+        }
+      }
+    },
+    {
+      "name": "07 Invalid appointment id - 400",
+      "method": "POST",
+      "url": "http://127.0.0.1:5001/api/v1/appointments",
+      "status": 400,
+      "statusText": "Bad Request",
+      "timeMs": 2,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "63",
+        "etag": "W/\"3f-9mx7vcPSzoqdwqinT6SYMk3C10k\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": false,
+        "message": "doctorId must be a valid ObjectId"
+      }
+    },
+    {
+      "name": "Invalidate 1.1",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 4,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "249",
+        "etag": "W/\"f9-UgYFWO0F4VQU74vScaqOp1t+wUY\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": {
+          "_id": "6b17bd31f32123ef47da68db",
+          "name": "Dr. Ananya Sharma",
+          "specialization": "General Medicine",
+          "consultationFee": 500,
+          "isAvailable": false,
+          "__v": 0,
+          "createdAt": "2026-12-08T08:17:53.439Z",
+          "updatedAt": "2026-12-08T08:48:46.271Z"
+        }
+      }
+    },
+    {
+      "name": "Invalidate 1.2",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 4,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "248",
+        "etag": "W/\"f8-NDebbNP++A+lhRq3jLIR8zhl/O8\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": {
+          "_id": "6b17bd31f32123ef47da68db",
+          "name": "Dr. Ananya Sharma",
+          "specialization": "General Medicine",
+          "consultationFee": 500,
+          "isAvailable": true,
+          "__v": 0,
+          "createdAt": "2026-12-08T08:17:53.439Z",
+          "updatedAt": "2026-12-08T08:48:46.283Z"
+        }
+      }
+    },
+    {
+      "name": "MISS 1",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/api/v1/doctors",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 3,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "x-cache": "MISS",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "685",
+        "etag": "W/\"2ad-bv/HrS+sHRnKkzdw6f0gY+wk5ak\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "_id": "6b17bd31f32123ef47da68db",
+            "name": "Dr. Ananya Sharma",
+            "specialization": "General Medicine",
+            "consultationFee": 500,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.439Z",
+            "updatedAt": "2026-12-08T08:48:46.283Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dd",
+            "name": "Dr. Meera Nair",
+            "specialization": "Dermatology",
+            "consultationFee": 600,
+            "isAvailable": false,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dc",
+            "name": "Dr. Rohan Patel",
+            "specialization": "Cardiology",
+            "consultationFee": 800,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "HIT 1",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/api/v1/doctors",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 1,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "x-cache": "HIT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "685",
+        "etag": "W/\"2ad-bv/HrS+sHRnKkzdw6f0gY+wk5ak\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "_id": "6b17bd31f32123ef47da68db",
+            "name": "Dr. Ananya Sharma",
+            "specialization": "General Medicine",
+            "consultationFee": 500,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.439Z",
+            "updatedAt": "2026-12-08T08:48:46.283Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dd",
+            "name": "Dr. Meera Nair",
+            "specialization": "Dermatology",
+            "consultationFee": 600,
+            "isAvailable": false,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dc",
+            "name": "Dr. Rohan Patel",
+            "specialization": "Cardiology",
+            "consultationFee": 800,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invalidate 2.1",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 3,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "249",
+        "etag": "W/\"f9-WUR8bPjHO+be5cgqYm7xorNZwas\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": {
+          "_id": "6b17bd31f32123ef47da68db",
+          "name": "Dr. Ananya Sharma",
+          "specialization": "General Medicine",
+          "consultationFee": 500,
+          "isAvailable": false,
+          "__v": 0,
+          "createdAt": "2026-12-08T08:17:53.439Z",
+          "updatedAt": "2026-12-08T08:48:46.322Z"
+        }
+      }
+    },
+    {
+      "name": "Invalidate 2.2",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 3,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "248",
+        "etag": "W/\"f8-HH1FAPN3eoC7Vv5EUmRHtLrFnkE\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": {
+          "_id": "6b17bd31f32123ef47da68db",
+          "name": "Dr. Ananya Sharma",
+          "specialization": "General Medicine",
+          "consultationFee": 500,
+          "isAvailable": true,
+          "__v": 0,
+          "createdAt": "2026-12-08T08:17:53.439Z",
+          "updatedAt": "2026-12-08T08:48:46.333Z"
+        }
+      }
+    },
+    {
+      "name": "MISS 2",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/api/v1/doctors",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 3,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "x-cache": "MISS",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "685",
+        "etag": "W/\"2ad-uQeEd1m9CCnSj0rYB2ZtieYPj4Q\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "_id": "6b17bd31f32123ef47da68db",
+            "name": "Dr. Ananya Sharma",
+            "specialization": "General Medicine",
+            "consultationFee": 500,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.439Z",
+            "updatedAt": "2026-12-08T08:48:46.333Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dd",
+            "name": "Dr. Meera Nair",
+            "specialization": "Dermatology",
+            "consultationFee": 600,
+            "isAvailable": false,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dc",
+            "name": "Dr. Rohan Patel",
+            "specialization": "Cardiology",
+            "consultationFee": 800,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "HIT 2",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/api/v1/doctors",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 1,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "x-cache": "HIT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "685",
+        "etag": "W/\"2ad-uQeEd1m9CCnSj0rYB2ZtieYPj4Q\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "_id": "6b17bd31f32123ef47da68db",
+            "name": "Dr. Ananya Sharma",
+            "specialization": "General Medicine",
+            "consultationFee": 500,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.439Z",
+            "updatedAt": "2026-12-08T08:48:46.333Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dd",
+            "name": "Dr. Meera Nair",
+            "specialization": "Dermatology",
+            "consultationFee": 600,
+            "isAvailable": false,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dc",
+            "name": "Dr. Rohan Patel",
+            "specialization": "Cardiology",
+            "consultationFee": 800,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Invalidate 3.1",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 3,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "249",
+        "etag": "W/\"f9-V7p4+4C2TVxm+Gvc2lvzX1OW+fY\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": {
+          "_id": "6b17bd31f32123ef47da68db",
+          "name": "Dr. Ananya Sharma",
+          "specialization": "General Medicine",
+          "consultationFee": 500,
+          "isAvailable": false,
+          "__v": 0,
+          "createdAt": "2026-12-08T08:17:53.439Z",
+          "updatedAt": "2026-12-08T08:48:46.370Z"
+        }
+      }
+    },
+    {
+      "name": "Invalidate 3.2",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5001/api/v1/doctors/6b17bd31f32123ef47da68db",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 3,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "248",
+        "etag": "W/\"f8-oThSRfm31jvt7s1X23qPEFXxD28\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": {
+          "_id": "6b17bd31f32123ef47da68db",
+          "name": "Dr. Ananya Sharma",
+          "specialization": "General Medicine",
+          "consultationFee": 500,
+          "isAvailable": true,
+          "__v": 0,
+          "createdAt": "2026-12-08T08:17:53.439Z",
+          "updatedAt": "2026-12-08T08:48:46.381Z"
+        }
+      }
+    },
+    {
+      "name": "MISS 3",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/api/v1/doctors",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 2,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "x-cache": "MISS",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "685",
+        "etag": "W/\"2ad-O2ZXZC0HpWaG/Dz+1vXikegYp84\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "_id": "6b17bd31f32123ef47da68db",
+            "name": "Dr. Ananya Sharma",
+            "specialization": "General Medicine",
+            "consultationFee": 500,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.439Z",
+            "updatedAt": "2026-12-08T08:48:46.381Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dd",
+            "name": "Dr. Meera Nair",
+            "specialization": "Dermatology",
+            "consultationFee": 600,
+            "isAvailable": false,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dc",
+            "name": "Dr. Rohan Patel",
+            "specialization": "Cardiology",
+            "consultationFee": 800,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "HIT 3",
+      "method": "GET",
+      "url": "http://127.0.0.1:5001/api/v1/doctors",
+      "status": 200,
+      "statusText": "OK",
+      "timeMs": 1,
+      "headers": {
+        "x-powered-by": "Express",
+        "access-control-allow-origin": "*",
+        "x-cache": "HIT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "685",
+        "etag": "W/\"2ad-O2ZXZC0HpWaG/Dz+1vXikegYp84\"",
+        "date": "Tue, 08 Dec 2026 08:48:46 GMT",
+        "connection": "keep-alive",
+        "keep-alive": "timeout=5"
+      },
+      "body": {
+        "success": true,
+        "data": [
+          {
+            "_id": "6b17bd31f32123ef47da68db",
+            "name": "Dr. Ananya Sharma",
+            "specialization": "General Medicine",
+            "consultationFee": 500,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.439Z",
+            "updatedAt": "2026-12-08T08:48:46.381Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dd",
+            "name": "Dr. Meera Nair",
+            "specialization": "Dermatology",
+            "consultationFee": 600,
+            "isAvailable": false,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          },
+          {
+            "_id": "6b17bd31f32123ef47da68dc",
+            "name": "Dr. Rohan Patel",
+            "specialization": "Cardiology",
+            "consultationFee": 800,
+            "isAvailable": true,
+            "__v": 0,
+            "createdAt": "2026-12-08T08:17:53.440Z",
+            "updatedAt": "2026-12-08T08:17:53.440Z"
+          }
+        ]
+      }
+    }
+  ],
+  "cache": {
+    "MISS": {
+      "samplesMs": [
+        3,
+        3,
+        2
+      ],
+      "averageMs": 2.6666666666666665
+    },
+    "HIT": {
+      "samplesMs": [
+        1,
+        1,
+        1
+      ],
+      "averageMs": 1
+    }
+  }
+}

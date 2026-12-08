@@ -1,0 +1,10 @@
+{
+  "operation": "Duplicate email registration",
+  "method": "POST",
+  "path": "/api/v1/auth/register",
+  "status": 409,
+  "body": {
+    "success": false,
+    "message": "Duplicate value already exists"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "createdAt": "2026-12-08T09:06:22.182Z",
+  "description": "Recorded MediSlot evidence; full original screenshots and generated submission report.",
+  "files": [
+    {
+      "path": "evidence/MediSlot.postman_collection.json",
+      "bytes": 5462,
+      "sha256": "bda183d01cb2aeae3acf92c10ae2a90d953975143f266447e53e6d613edb2a61"
+    },
+    {
+      "path": "evidence/README.md",
+      "bytes": 1853,
+      "sha256": "f64e7ec48178ed873d975dbd6f60fc0cf74341ffac3e232e6d6f10b6a5724c52"
+    },
+    {
+      "path": "evidence/measurements/api-results.json",
+      "bytes": 23163,
+      "sha256": "7aee2c5d2518b358efa540d71d3f2c76e8cc045be0c2b10b2d8e4e1667d61ee6"
+    },
+    {
+      "path": "evidence/measurements/api.log",
+      "bytes": 1922,
+      "sha256": "0b1df28d93358cd8d551a506409d9c31a36aac6739bc8c106d8188e5ce0784f6"
+    },
+    {
+      "path": "evidence/measurements/appointment-indexes.json",
+      "bytes": 730,
+      "sha256": "984cbeaeb029ee79979c191239ac0a43253619b02401db2325576c48a9257293"
+    },
+    {
+      "path": "evidence/measurements/booking.json",
+      "bytes": 385,
+      "sha256": "f2718ec7c0c02753607b592a537c6e9480983fddc57b441b43e381535f646ae6"
+    },
+    {
+      "path": "evidence/measurements/build-output.txt",
+      "bytes": 1313,
+      "sha256": "cfecb49afecf0d9206ef78b525cc6f318893dec6893276a6b844fff96c4efe56"
+    },
+    {
+      "path": "evidence/measurements/bundle-sizes.json",
+      "bytes": 555,
+      "sha256": "26a75c4f3eb790a532da82b51d1d54389d7d13ff5b20fcd0186f49628c9ba076"
+    },
+    {
+      "path": "evidence/measurements/database-error.json",
+      "bytes": 209,
+      "sha256": "226f4f8413f133eea208f5caf0df4f1eb0ab7b1f687460c56c91b7bad90db416"
+    },
+    {
+      "path": "evidence/measurements/newman-output.txt",
+      "bytes": 7462,
+      "sha256": "0fa0b0a491537553074613ffdffb4741ae337198039adfeca55e3c1ec63f6092"
+    },
+    {
+      "path": "evidence/measurements/saved-appointment.json",
+      "bytes": 385,
+      "sha256": "7c6b9cef221ddc0248e3f803ca25cbd7f39bd8cf023faf0a92f4567a970824f7"
+    },
+    {
+      "path": "evidence/screenshots/01-appointments.jpg",
+      "bytes": 54933,
+      "sha256": "5a1329f1fa89ed7ee6a95af35af05c3e49a0146ddb74790e99a45c3848a1fa5f"
+    },
+    {
+      "path": "evidence/screenshots/02-postman-booking-201.jpg",
+      "bytes": 511885,
+      "sha256": "b19cbcd6940c1b90b06d053523326c7b0153024fef834cdc088d6f621fcb5114"
+    },
+    {
+      "path": "evidence/screenshots/03-postman-conflict-409.jpg",
+      "bytes": 435552,
+      "sha256": "89e48388490aa2ee343f653d14429b1ce068300b100e3741d8653beed750c3f5"
+    },
+    {
+      "path": "evidence/screenshots/04-build-output.jpg",
+      "bytes": 81316,
+      "sha256": "25e6351c4f9eea975b41354602864276057e52149a361c7aa0951dbae406d282"
+    },
+    {
+      "path": "evidence/screenshots/05a-network-before-doctor.jpg",
+      "bytes": 457724,
+      "sha256": "88b544696963df6cc066976fd59784cc1d9579f6c46d4871160c4471526f5437"
+    },
+    {
+      "path": "evidence/screenshots/05b-network-after-doctor.jpg",
+      "bytes": 412460,
+      "sha256": "c30944e0e731376bd113e307645f402a59dff094cdbf2399287b5105f33e7b51"
+    },
+    {
+      "path": "evidence/screenshots/06a-postman-cache-miss.jpg",
+      "bytes": 456354,
+      "sha256": "fb2f4821d9acfd520f30929111a9c5c0a9a7157c95266a9ad3265b97910b40a8"
+    },
+    {
+      "path": "evidence/screenshots/06b-postman-cache-hit.jpg",
+      "bytes": 455608,
+      "sha256": "e10a2c4e95405e9872e5737ff638f2efb8b193ab534abed60fa3d51714302ad9"
+    },
+    {
+      "path": "evidence/screenshots/07-reminder-log.jpg",
+      "bytes": 115584,
+      "sha256": "9a1708e5103d4425360945533dab6ea67cd35582951d8d066da10418ecbe0c32"
+    },
+    {
+      "path": "evidence/screenshots/08-compass-appointment.jpg",
+      "bytes": 397688,
+      "sha256": "9b2c7f417033bcd8f9adc4b31450466e2cce3f50c6f9e996b8b07a7133e98487"
+    },
+    {
+      "path": "output/pdf/D25CE168_SetB_Report.pdf",
+      "bytes": 4225677,
+      "sha256": "ca5628a9d3161bc1539f8b716cf74672b713aed60b1c87f6daba05d0be7203a3"
+    }
+  ]
+}

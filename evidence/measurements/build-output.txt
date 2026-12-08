@@ -1,0 +1,51 @@
+
+=== EAGER BUILD ===
+vite v6.4.6 building for production...
+transforming...
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+../tmp/build-eager/index.html                   0.54 kB │ gzip:  0.38 kB
+../tmp/build-eager/assets/index-C0UHR--F.css    3.58 kB │ gzip:  1.37 kB
+../tmp/build-eager/assets/index-D8yMnYZI.js   174.81 kB │ gzip: 56.79 kB
+✓ built in 389ms
+
+=== LAZY BUILD ===
+vite v6.4.6 building for production...
+transforming...
+✓ 40 modules transformed.
+rendering chunks...
+computing gzip size...
+../tmp/build-lazy/index.html                        0.54 kB │ gzip:  0.37 kB
+../tmp/build-lazy/assets/index-C0UHR--F.css         3.58 kB │ gzip:  1.37 kB
+../tmp/build-lazy/assets/DoctorPanel-DoFDDtHy.js    0.40 kB │ gzip:  0.25 kB
+../tmp/build-lazy/assets/index-BzIhKuyI.js        175.69 kB │ gzip: 57.25 kB
+✓ built in 250ms
+
+Exact byte counts: [
+  {
+    "mode": "eager",
+    "files": [
+      {
+        "file": "index-D8yMnYZI.js",
+        "bytes": 174812,
+        "gzipBytes": 56788
+      }
+    ]
+  },
+  {
+    "mode": "lazy",
+    "files": [
+      {
+        "file": "DoctorPanel-DoFDDtHy.js",
+        "bytes": 395,
+        "gzipBytes": 250
+      },
+      {
+        "file": "index-BzIhKuyI.js",
+        "bytes": 175689,
+        "gzipBytes": 57248
+      }
+    ]
+  }
+]

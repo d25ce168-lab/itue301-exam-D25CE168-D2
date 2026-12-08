@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-08T08:25:58.592Z",
+  "node": "v26.14.0",
+  "builds": [
+    {
+      "mode": "eager",
+      "files": [
+        {
+          "file": "index-D8yMnYZI.js",
+          "bytes": 174812,
+          "gzipBytes": 56788
+        }
+      ]
+    },
+    {
+      "mode": "lazy",
+      "files": [
+        {
+          "file": "DoctorPanel-DoFDDtHy.js",
+          "bytes": 395,
+          "gzipBytes": 250
+        },
+        {
+          "file": "index-BzIhKuyI.js",
+          "bytes": 175689,
+          "gzipBytes": 57248
+        }
+      ]
+    }
+  ]
+}

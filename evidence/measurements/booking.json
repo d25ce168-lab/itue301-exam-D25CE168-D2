@@ -1,0 +1,14 @@
+{
+  "appointmentNo": "MS1796719725966426",
+  "patientId": "6b17bf44dfcfbd7fb221d130",
+  "doctorId": "6b17bd31f32123ef47da68db",
+  "date": "2026-12-15T00:00:00.000Z",
+  "timeSlot": "12:30",
+  "visitType": "video",
+  "fee": 400,
+  "status": "booked",
+  "_id": "6b17c46d31e30065f5beb2e7",
+  "createdAt": "2026-12-08T08:48:45.970Z",
+  "updatedAt": "2026-12-08T08:48:45.970Z",
+  "__v": 0
+}

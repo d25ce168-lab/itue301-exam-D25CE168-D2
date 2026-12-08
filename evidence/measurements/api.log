@@ -1,0 +1,43 @@
+
+> medislot-backend@1.0.0 start
+> node server.js
+
+MediSlot API listening on port 5001
+MongoDB connected
+[POST] [/api/v1/auth/login] [200] [95ms]
+[GET] [/api/v1/appointments/my] [200] [15ms]
+[POST] [/api/v1/auth/login] [200] [87ms]
+[GET] [/api/v1/doctors] [200] [5ms]
+[POST] [/api/v1/auth/login] [200] [96ms]
+[REMINDER] start 2026-12-08T08:48:45.978Z MS1796719725966426 Dr. Ananya Sharma 2026-12-15T00:00:00.000Z 12:30
+[POST] [/api/v1/appointments] [201] [16ms]
+[POST] [/api/v1/appointments] [409] [3ms]
+[GET] [/api/v1/doctors] [200] [2ms]
+[POST] [/api/v1/auth/login] [200] [81ms]
+[PATCH] [/api/v1/doctors/6b17bd31f32123ef47da68db] [200] [6ms]
+[POST] [/api/v1/appointments] [400] [1ms]
+[GET] [/api/v1/doctors] [200] [3ms]
+[PATCH] [/api/v1/doctors/6b17bd31f32123ef47da68db] [200] [11ms]
+[PATCH] [/api/v1/doctors/6b17bd31f32123ef47da68db] [200] [2ms]
+[PATCH] [/api/v1/doctors/6b17bd31f32123ef47da68db] [200] [2ms]
+[GET] [/api/v1/doctors] [200] [1ms]
+[GET] [/api/v1/doctors] [200] [1ms]
+[PATCH] [/api/v1/doctors/6b17bd31f32123ef47da68db] [200] [3ms]
+[PATCH] [/api/v1/doctors/6b17bd31f32123ef47da68db] [200] [2ms]
+[GET] [/api/v1/doctors] [200] [1ms]
+[GET] [/api/v1/doctors] [200] [1ms]
+[PATCH] [/api/v1/doctors/6b17bd31f32123ef47da68db] [200] [1ms]
+[PATCH] [/api/v1/doctors/6b17bd31f32123ef47da68db] [200] [2ms]
+[GET] [/api/v1/doctors] [200] [1ms]
+[GET] [/api/v1/doctors] [200] [0ms]
+[GET] [/api/v1/doctors] [200] [0ms]
+[REMINDER] done 2026-12-08T08:48:47.979Z MS1796719725966426
+[POST] [/api/v1/auth/login] [200] [84ms]
+[REMINDER] start 2026-12-08T08:51:38.812Z MS1796719898810854 Dr. Ananya Sharma 2026-12-15T00:00:00.000Z 12:00
+[POST] [/api/v1/appointments] [201] [9ms]
+[REMINDER] done 2026-12-08T08:51:40.813Z MS1796719898810854
+[POST] [/api/v1/appointments] [409] [3ms]
+[GET] [/api/v1/doctors] [200] [2ms]
+[GET] [/api/v1/doctors] [200] [0ms]
+[GET] [/api/v1/doctors] [200] [1ms]
+[POST] [/api/v1/auth/register] [409] [85ms]

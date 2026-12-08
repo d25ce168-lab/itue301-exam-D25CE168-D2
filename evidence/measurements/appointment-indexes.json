@@ -1,0 +1,48 @@
+[
+  {
+    "v": 2,
+    "key": {
+      "_id": 1
+    },
+    "name": "_id_"
+  },
+  {
+    "v": 2,
+    "key": {
+      "appointmentNo": 1
+    },
+    "name": "appointmentNo_1",
+    "background": true,
+    "unique": true
+  },
+  {
+    "v": 2,
+    "key": {
+      "doctorId": 1,
+      "date": 1,
+      "timeSlot": 1
+    },
+    "name": "doctorId_1_date_1_timeSlot_1",
+    "background": true,
+    "unique": true,
+    "partialFilterExpression": {
+      "status": {
+        "$in": [
+          "booked",
+          "checked-in",
+          "in-consultation",
+          "completed"
+        ]
+      }
+    }
+  },
+  {
+    "v": 2,
+    "key": {
+      "patientId": 1,
+      "date": -1
+    },
+    "name": "patientId_1_date_-1",
+    "background": true
+  }
+]
