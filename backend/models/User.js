@@ -5,7 +5,8 @@ const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: true, select: false },
   phone: { type: String, match: /^\d{10}$/ },
-  role: { type: String, enum: ['patient', 'doctor', 'admin'], default: 'patient' }
+  role: { type: String, enum: ['patient', 'doctor', 'admin'], default: 'patient' },
+  doctorId: { type: mongoose.Schema.Types.ObjectId, ref: 'Doctor' }
 }, { timestamps: true });
 
 userSchema.methods.toSafeJSON = function () {

@@ -34,6 +34,18 @@ Open the HTTP URL printed by Vite (normally `http://localhost:5173`); opening `f
 
 ## API design
 
+### Doctor panel
+
+Doctor accounts have a `User.doctorId` reference to their clinic `Doctor` profile. For an existing database, run `npm run link-doctors` in `backend`: it links only unassigned doctor logins with one exact name match and leaves passwords and clinic records unchanged. Unmatched accounts receive 403 until an administrator assigns the correct `doctorId`; profile ownership is never inferred from a client-supplied ID.
+
+`GET /api/v1/appointments/doctor` returns only the authenticated doctor's appointments, ordered by date/time, with patient name/phone. The lazy-loaded `/doctor` page shows loading, error and empty states, patient details, and buttons for `booked → checked-in → in-consultation → completed`. Refresh loads new patient bookings. Completed/cancelled visits have no update button. Expired sessions return to login.
+
+The status PATCH and doctor-availability PATCH enforce this same ownership. Status changes and patient cancellations use conditional database updates so concurrent requests cannot overwrite one another. Existing login tokens work after profile linking; no password reset is required.
+
+Run `npm test` in `backend` to verify doctor isolation, access control, valid/invalid transitions, booking visibility, and concurrent cancellation/update behavior. Tests use and remove a uniquely named temporary MongoDB database, never the clinic database. MongoDB must be running.
+
+The screenshots and performance tables below document the earlier exam submission with the placeholder DoctorPanel. They are historical measurements and do not describe the expanded functional panel's current bundle size.
+
 Richardson Maturity Model: **Level 2**. The API uses resource-oriented URLs, HTTP verbs, JSON representations, and meaningful HTTP status codes. It does not implement hypermedia controls, so it does not reach Level 3.
 
 ## Measurement evidence

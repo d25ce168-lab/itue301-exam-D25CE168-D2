@@ -10,6 +10,6 @@ import { useAuth } from './context/AuthContext';
 const DoctorPanel = lazy(() => import('./pages/DoctorPanel'));
 
 export default function App() {
-  const { token } = useAuth();
-  return <><NavBar /><Routes><Route path="/" element={token ? <Navigate to="/my-appointments" replace /> : <LoginPage />} /><Route path="/book" element={<ProtectedRoute><BookAppointmentPage /></ProtectedRoute>} /><Route path="/my-appointments" element={<ProtectedRoute><MyAppointmentsPage /></ProtectedRoute>} /><Route path="/doctor" element={<ProtectedRoute role="doctor"><Suspense fallback={<main className="page"><p>Loading doctor tools…</p></main>}><DoctorPanel /></Suspense></ProtectedRoute>} /><Route path="*" element={<Navigate to="/" replace />} /></Routes></>;
+  const { token, role } = useAuth();
+  return <><NavBar /><Routes><Route path="/" element={token ? <Navigate to={role === 'doctor' ? '/doctor' : '/my-appointments'} replace /> : <LoginPage />} /><Route path="/book" element={<ProtectedRoute><BookAppointmentPage /></ProtectedRoute>} /><Route path="/my-appointments" element={<ProtectedRoute><MyAppointmentsPage /></ProtectedRoute>} /><Route path="/doctor" element={<ProtectedRoute role="doctor"><Suspense fallback={<main className="page"><p>Loading doctor tools…</p></main>}><DoctorPanel /></Suspense></ProtectedRoute>} /><Route path="*" element={<Navigate to="/" replace />} /></Routes></>;
 }

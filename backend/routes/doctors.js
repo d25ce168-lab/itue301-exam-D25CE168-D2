@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 const Doctor = require('../models/Doctor');
 const authGuard = require('../middleware/authGuard');
 const authorize = require('../middleware/authorize');
+const doctorProfile = require('../middleware/doctorProfile');
 
 const router = express.Router();
 const cache = new NodeCache({ stdTTL: 60 });
@@ -19,9 +20,10 @@ router.get('/', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
-router.patch('/:id', authGuard, authorize('doctor'), async (req, res, next) => {
+router.patch('/:id', authGuard, authorize('doctor'), doctorProfile, async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: 'Invalid doctor id' });
+    if (!req.doctor._id.equals(req.params.id)) return res.status(403).json({ success: false, message: 'You may only change your own availability' });
     const doctor = await Doctor.findById(req.params.id);
     if (!doctor) return res.status(404).json({ success: false, message: 'Doctor not found' });
     doctor.isAvailable = !doctor.isAvailable;

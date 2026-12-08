@@ -15,11 +15,11 @@ async function req(path, method='GET', body, token) {
 (async()=>{
   const reg=await req('/auth/register','POST',patient); assert.ok([201,409].includes(reg.status));
   const login=await req('/auth/login','POST',patient); assert.equal(login.status,200);
+  const doctors=await req('/doctors'); const doctor=doctors.body.data.find(d=>d.isAvailable); assert.ok(doctor);
   await mongoose.connect(process.env.MONGO_URI);
-  await User.updateOne({email:'report.doctor@medislot.test'},{$setOnInsert:{name:'Report Doctor',password:await bcrypt.hash('Doctor@123',10),phone:'9876543211',role:'doctor'}},{upsert:true});
+  await User.updateOne({email:'report.doctor@medislot.test'},{$set:{doctorId:doctor._id},$setOnInsert:{name:'Report Doctor',password:await bcrypt.hash('Doctor@123',10),phone:'9876543211',role:'doctor'}},{upsert:true});
   await mongoose.disconnect();
   const doctorLogin=await req('/auth/login','POST',{email:'report.doctor@medislot.test',password:'Doctor@123'}); assert.equal(doctorLogin.status,200);
-  const doctors=await req('/doctors'); const doctor=doctors.body.data.find(d=>d.isAvailable);
   const mine=await req('/appointments/my','GET',null,login.body.token);
   const date=new Date(); date.setUTCDate(date.getUTCDate()+7); const day=date.toISOString().slice(0,10);
   if(!mine.body.data.length) {

@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const Doctor = require('../models/Doctor');
 const authGuard = require('../middleware/authGuard');
 const authorize = require('../middleware/authorize');
+const doctorProfile = require('../middleware/doctorProfile');
 const validateAppointment = require('../middleware/validateAppointment');
 const { Appointment } = require('../models/Appointment');
 const events = require('../events/appointmentEvents');
@@ -38,6 +39,14 @@ router.get('/my', authorize('patient'), async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+router.get('/doctor', authorize('doctor'), doctorProfile, async (req, res, next) => {
+  try {
+    const appointments = await Appointment.find({ doctorId: req.doctor._id })
+      .sort({ date: 1, timeSlot: 1 }).populate('patientId', 'name phone');
+    res.json({ success: true, doctor: req.doctor, data: appointments });
+  } catch (error) { next(error); }
+});
+
 router.patch('/:id/cancel', authorize('patient'), async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: 'Invalid appointment id' });
@@ -45,24 +54,31 @@ router.patch('/:id/cancel', authorize('patient'), async (req, res, next) => {
     if (!appointment) return res.status(404).json({ success: false, message: 'Appointment not found' });
     if (appointment.patientId.toString() !== req.user.id) return res.status(403).json({ success: false, message: 'You may only cancel your own appointment' });
     if (appointment.status !== 'booked') return res.status(400).json({ success: false, message: 'Only booked appointments can be cancelled' });
-    appointment.status = 'cancelled';
-    await appointment.save();
-    res.json({ success: true, data: appointment });
+    const updated = await Appointment.findOneAndUpdate(
+      { _id: appointment._id, patientId: req.user.id, status: 'booked' },
+      { $set: { status: 'cancelled' } }, { new: true, runValidators: true }
+    ).populate('doctorId', 'name specialization');
+    if (!updated) return res.status(409).json({ success: false, message: 'Appointment changed. Please refresh and try again.' });
+    res.json({ success: true, data: updated });
   } catch (error) { next(error); }
 });
 
-router.patch('/:id/status', authorize('doctor'), async (req, res, next) => {
+router.patch('/:id/status', authorize('doctor'), doctorProfile, async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: 'Invalid appointment id' });
     const appointment = await Appointment.findById(req.params.id);
     if (!appointment) return res.status(404).json({ success: false, message: 'Appointment not found' });
+    if (!appointment.doctorId.equals(req.doctor._id)) return res.status(403).json({ success: false, message: 'You may only update your own appointments' });
     const order = ['booked', 'checked-in', 'in-consultation', 'completed'];
     const current = order.indexOf(appointment.status);
-    const target = order.indexOf(req.body.status);
+    const target = order.indexOf(req.body?.status);
     if (current < 0 || target !== current + 1) return res.status(400).json({ success: false, message: 'Status must move forward one step at a time' });
-    appointment.status = req.body.status;
-    await appointment.save();
-    res.json({ success: true, data: appointment });
+    const updated = await Appointment.findOneAndUpdate(
+      { _id: appointment._id, doctorId: req.doctor._id, status: appointment.status },
+      { $set: { status: req.body.status } }, { new: true, runValidators: true }
+    ).populate('patientId', 'name phone');
+    if (!updated) return res.status(409).json({ success: false, message: 'Appointment changed. Please refresh and try again.' });
+    res.json({ success: true, data: updated });
   } catch (error) { next(error); }
 });
 
